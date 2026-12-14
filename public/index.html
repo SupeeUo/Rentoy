@@ -2,34 +2,48 @@
 <html lang="es"><head><meta charset="utf-8"><title>Rentoy online</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f4efe6;--fg:#1d1d1b;--card:#fff;--felt:#2f6b4f;--mut:#6b665c;--acc:#b3541e;--bd:#cfc6b4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#171a18;--fg:#eee;--card:#2a2e2b;--felt:#1f4a37;--mut:#a39f94;--acc:#e08a52;--bd:#444;color-scheme:dark}}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif}
-#app{max-width:480px;margin:0 auto;padding:10px}
-h1{font-size:20px;margin:4px 0}
-.bar{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
-.felt{background:var(--felt);border-radius:14px;padding:10px;color:#fff}
-.row{display:flex;justify-content:center;gap:5px;min-height:62px;align-items:center;flex-wrap:wrap}
-.mid{display:grid;grid-template-columns:60px 1fr 60px;gap:6px;align-items:center;margin:8px 0}
-.side{display:flex;flex-direction:column;align-items:center;font-size:12px;gap:3px}
-.card{width:42px;height:60px;border-radius:7px;background:var(--card);color:var(--fg);border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:17px;line-height:1.1}
-.card small{font-size:14px;font-weight:400}
-.card.back{background:repeating-linear-gradient(45deg,#7a2e2e,#7a2e2e 4px,#5d2020 4px,#5d2020 8px);border-color:#fff3}
-.card.ok{outline:3px solid var(--acc);cursor:pointer}
-.card.no{opacity:.5}
-.card.mini{width:30px;height:44px;font-size:13px}
-.table{text-align:center;font-size:12px}
-.pl{display:inline-block;margin:0 3px}
-.nm{font-size:12px;opacity:.9;text-align:center;margin:2px 0}
-button{font:inherit;padding:9px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--fg);margin:3px}
-button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
-.act{text-align:center;margin-top:8px;min-height:44px}
-.msg{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
-.seat{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;margin:6px 0}
-input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);width:100%;box-sizing:border-box}
-</style></head><body><div id="app">Conectando…</div>
+:root{--u:min(1vw,4.4px);box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 50% 40%,#2e7d57 0%,#1f6244 55%,#124530 100%) fixed;color:#fff;font:16px system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 2px,transparent 2px 5px)}
+#app{position:relative;max-width:560px;min-height:100dvh;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+h1{font-size:24px;margin:6px 0}
+.top{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.28);border-radius:12px;padding:8px 12px;font-weight:700;font-size:17px}
+.top small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.nm{font-size:13px;text-align:center;opacity:.92;margin:2px 0}
+.prow,.mrow{display:flex;justify-content:center;gap:calc(var(--u)*2)}
+.board{display:grid;grid-template-columns:calc(var(--u)*13) 1fr calc(var(--u)*13);align-items:center;flex:1}
+.side{display:flex;flex-direction:column;align-items:center;font-size:12px;text-align:center}
+.side .cd{margin-top:calc(var(--u)*-8)}
+.side .cd:first-of-type{margin-top:4px}
+.center{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,calc(var(--u)*29));justify-items:center;align-items:center}
+.cd{width:var(--w);height:calc(var(--w)*1.5);display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.back{border-radius:9%;border:2px solid #f3e9d2;background:repeating-linear-gradient(45deg,#8a2f2f,#8a2f2f 4px,#661f1f 4px,#661f1f 8px)}
+.my{--w:calc(var(--u)*28)}.pt{--w:calc(var(--u)*18)}.tk{--w:calc(var(--u)*18)}.mu{--w:calc(var(--u)*15)}.op{--w:calc(var(--u)*11)}
+.mrow>div{transition:transform .12s}
+.ok{transform:translateY(-12px)}.ok .cd{outline:3px solid #ffd54a;outline-offset:-1px;border-radius:9px}
+.no{opacity:.55}
+.mu-l{font-size:10px;text-align:center;line-height:1}
+.act{text-align:center;min-height:86px;display:flex;flex-direction:column;justify-content:center;font-size:15px}
+.msg{font-size:12px;opacity:.85;text-align:center;min-height:16px}
+button{font:inherit;font-weight:600;padding:12px 16px;border-radius:12px;border:0;background:#f6efdc;color:#2b2416;margin:3px;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+button.p{background:#ffd54a}
+.seat{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.28);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:17px}
+input{font:inherit;font-size:17px;padding:12px;border-radius:12px;border:0;width:100%;background:#f6efdc;color:#2b2416}
+p{line-height:1.4}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="s0"><circle r="12" fill="#f0c230" stroke="#9a6b00" stroke-width="1.5"/><circle r="8" fill="none" stroke="#9a6b00" stroke-width="1"/><circle r="3" fill="#9a6b00"/></g>
+<g id="s1"><path d="M-11-9H11C11 3 5 9 0 9S-11 3-11-9Z" fill="#c8402a" stroke="#7a1f12" stroke-width="1.3"/><path d="M-11-9H11" stroke="#f0c230" stroke-width="3"/><rect x="-1.8" y="9" width="3.6" height="6" fill="#f0c230" stroke="#9a6b00" stroke-width=".8"/><path d="M-7 18H7L5 15H-5Z" fill="#f0c230" stroke="#9a6b00" stroke-width=".8"/></g>
+<g id="s2"><path d="M0-19L4-14V6H-4V-14Z" fill="#9cc7ec" stroke="#2c5f8a" stroke-width="1.2"/><rect x="-9" y="6" width="18" height="3.2" rx="1.5" fill="#f0c230" stroke="#9a6b00" stroke-width=".8"/><rect x="-2" y="9" width="4" height="7" fill="#c8402a"/><circle cy="18" r="2.6" fill="#f0c230" stroke="#9a6b00" stroke-width=".8"/></g>
+<g id="s3"><g transform="rotate(30)"><rect x="-5.5" y="-18" width="11" height="36" rx="5.5" fill="#79b043" stroke="#3d6b1d" stroke-width="1.3"/><rect x="-5.5" y="-3" width="11" height="6" fill="#e0612a"/></g></g>
+</defs></svg>
+<div id="app">Conectando…</div>
 <script>
-const SY=['🪙','🏆','⚔️','🪵'],ORD=[3,2,12,11,10,1,7,6,5,4],LV=[1,3,6,9,12,24];
+const ORD=[3,2,12,11,10,1,7,6,5,4],LV=[1,3,6,9,12,24],COL=['#8a6200','#a32a1b','#2c5f8a','#3d6b1d'];
+const POS={1:[[50,75]],2:[[50,40],[50,110]],3:[[50,36],[50,75],[50,114]],4:[[30,40],[70,40],[30,110],[70,110]],5:[[30,40],[70,40],[50,75],[30,110],[70,110]],6:[[30,38],[70,38],[30,75],[70,75],[30,112],[70,112]],7:[[30,38],[70,38],[30,75],[70,75],[30,112],[70,112],[50,56]]};
+const SC={1:2.2,2:1.3,3:1.1,4:1.1,5:1,6:.85,7:.8};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let ME,NAME='';try{ME=localStorage.rid||(localStorage.rid=Math.random().toString(36).slice(2));NAME=localStorage.rnm||''}catch(e){ME=Math.random().toString(36).slice(2)}
 const sala=new URLSearchParams(location.search).get('sala')||'mesa1';
@@ -43,31 +57,37 @@ function connect(){ws=new WebSocket((location.protocol=='https:'?'wss://':'ws://
 ws.onmessage=e=>{S=JSON.parse(e.data);render()};
 ws.onclose=()=>{S=null;ws=null;render();setTimeout(connect,2000)}}
 const tx=o=>{if(ws&&ws.readyState==1)ws.send(JSON.stringify(o))};
-const ch=(c,x='')=>'<div class="card '+x+'">'+c.n+'<small>'+SY[c.s]+'</small></div>';
+function face(c,cls){const col=COL[c.s];let g='';
+if(POS[c.n])g=POS[c.n].map(p=>'<use href="#s'+c.s+'" transform="translate('+p[0]+' '+p[1]+') scale('+SC[c.n]+')"/>').join('');
+else g='<use href="#s'+c.s+'" transform="translate(50 66) scale(1.7)"/><text x="50" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="'+col+'">'+({10:'SOTA',11:'CABALLO',12:'REY'})[c.n]+'</text>';
+return '<svg class="cd '+cls+'" viewBox="0 0 100 150"><rect x="1" y="1" width="98" height="148" rx="9" fill="#fdf8ea" stroke="#8f8468" stroke-width="1.5"/><rect x="6" y="6" width="88" height="138" rx="5" fill="none" stroke="'+col+'" stroke-width="1"/><text x="11" y="23" font-size="17" font-weight="700" fill="'+col+'">'+c.n+'</text><text x="89" y="138" text-anchor="end" font-size="17" font-weight="700" fill="'+col+'">'+c.n+'</text>'+g+'</svg>'}
+const hv=(i,cls)=>S.hands[i].map(c=>c?face(c,cls):'<div class="cd back '+cls+'"></div>').join('');
+const bk=i=>S.hands[i].map(()=>'<div class="cd back op"></div>').join('');
 function render(){const A=document.getElementById('app');
-if(!S){A.innerHTML='Conectando… si es la primera vez del día puede tardar hasta un minuto.';return}
+if(!S){A.innerHTML='<p>Conectando… si es la primera vez del día puede tardar hasta un minuto.</p>';return}
 const my=Math.max(0,S.me),seated=S.me>=0,mt=my%2;
-if(S.phase=='lobby'){let h='<h1>Rentoy online</h1><p>Sala: <b>'+esc(sala)+'</b>. Las parejas son los asientos 1 y 3 contra 2 y 4.</p><input id="nm" placeholder="Tu nombre" value="'+esc(NAME)+'" maxlength="14">';
+if(S.phase=='lobby'){let h='<div><h1>Rentoy online</h1><p>Sala: <b>'+esc(sala)+'</b>. Las parejas son los asientos 1 y 3 contra 2 y 4.</p><input id="nm" placeholder="Tu nombre" value="'+esc(NAME)+'" maxlength="14">';
 S.seats.forEach((x,i)=>{h+='<div class="seat"><span>Asiento '+(i+1)+' · '+(i%2?'Pareja B':'Pareja A')+'</span>'+(x?'<b>'+esc(x.n)+'</b>':(seated?'':'<button data-a="sit" data-i="'+i+'">Sentarme</button>'))+'</div>'});
 if(S.seats.every(x=>x))h+='<button class="p" data-a="start">Empezar</button>';
 if(seated)h+='<button data-a="leave">Levantarme</button>';
-A.innerHTML=h;return}
-const pt=(my+2)%4,L=(my+3)%4,R=(my+1)%4;
-let h='<div class="bar"><span>Nosotros '+S.score[mt]+' · Ellos '+S.score[1-mt]+'</span><span>A 24</span></div><div class="felt">';
-const vis=i=>S.hands[i].map(c=>c?ch(c,'mini'):'<div class="card mini back"></div>').join('');
-const bk=i=>S.hands[i].map(()=>'<div class="card mini back"></div>').join('');
-h+='<div class="nm">'+esc(nm(S,pt))+' (tu pareja)</div><div class="row">'+vis(pt)+'</div>';
-h+='<div class="mid"><div class="side">'+esc(nm(S,L))+bk(L)+'</div><div class="table">Muestra'+ch(S.m)+'<div class="row">'+S.trick.map(t=>'<div class="pl">'+ch(t.c)+'<div>'+esc(nm(S,t.seat))+'</div></div>').join('')+'</div>Baza vale '+LV[S.stake]+'</div><div class="side">'+esc(nm(S,R))+bk(R)+'</div></div>';
+A.innerHTML=h+'</div>';return}
+const pt=(my+2)%4,L=(my+3)%4,R=(my+1)%4,pos={};
+S.trick.forEach(t=>{pos[(t.seat-my+4)%4]=t.c});
+const cell=(r,c,rel)=>'<div style="grid-row:'+r+';grid-column:'+c+'">'+(pos[rel]?face(pos[rel],'tk'):'')+'</div>';
+let h='<div class="top"><span>Nosotros '+S.score[mt]+' · Ellos '+S.score[1-mt]+'<small>Partida a 24</small></span><span style="text-align:right">Mano vale '+LV[S.stake]+'<small>Bazas '+S.w[mt]+' - '+S.w[1-mt]+'</small></span></div>';
+h+='<div><div class="nm">'+esc(nm(S,pt))+' (tu pareja)</div><div class="prow">'+hv(pt,'pt')+'</div></div>';
+h+='<div class="board"><div class="side">'+esc(nm(S,L))+bk(L)+'</div><div class="center">'+cell(1,2,2)+cell(2,1,3)+cell(2,3,1)+cell(3,2,0)+'<div style="grid-row:2;grid-column:2"><div class="mu-l">Muestra</div>'+face(S.m,'mu')+'</div></div><div class="side">'+esc(nm(S,R))+bk(R)+'</div></div>';
 const myTurn=seated&&S.phase=='play'&&S.turn==my&&!S.pend;
 const hand=seated?S.hands[my].map((c,i)=>({c,i})).sort((a,b)=>str(S,b.c)-str(S,a.c)):[];
-h+='<div class="row">'+hand.map(({c,i})=>{const ok=myTurn&&legal(S,my,c);return '<div data-a="play" data-i="'+i+'">'+ch(c,ok?'ok':(myTurn?'no':''))+'</div>'}).join('')+'</div><div class="nm">'+esc(nm(S,my))+(S.turn==my&&S.phase=='play'?' · te toca':'')+'</div></div><div class="act">';
-if(S.phase=='over'){h+='<b>Gana '+esc(tname(S,S.score[0]>=24?0:1))+'</b><br>'+(seated?'<button class="p" data-a="again">Nueva partida</button>':'')}
+h+='<div class="act">';
+if(S.phase=='over'){h+='<b style="font-size:20px">Gana '+esc(tname(S,S.score[0]>=24?0:1))+'</b>'+(seated?'<div><button class="p" data-a="again">Nueva partida</button></div>':'')}
 else if(seated){
-if(S.pend){if(S.pend.by!=mt)h+='Os envían a '+LV[S.pend.to]+':<br><button class="p" data-a="q">Quiero</button><button data-a="n">No quiero</button>'+(S.pend.to<5?'<button data-a="r">Reenviar a '+LV[S.pend.to+1]+'</button>':'');else h+='Esperando respuesta a tu envío a '+LV[S.pend.to]+'…'}
-else if(myTurn){h+='Tu turno: toca una carta resaltada.'+(S.stake<5&&S.lr!==mt?'<br><button data-a="send">Enviar a '+LV[S.stake+1]+'</button>':'')}
+if(S.pend){if(S.pend.by!=mt)h+='<div>Os envían a '+LV[S.pend.to]+'</div><div><button class="p" data-a="q">Quiero</button><button data-a="n">No quiero</button>'+(S.pend.to<5?'<button data-a="r">Reenviar a '+LV[S.pend.to+1]+'</button>':'')+'</div>';else h+='Esperando respuesta a tu envío a '+LV[S.pend.to]+'…'}
+else if(myTurn){h+='<div>Tu turno: toca una carta</div>'+(S.stake<5&&S.lr!==mt?'<div><button data-a="send">Enviar a '+LV[S.stake+1]+'</button></div>':'')}
 else h+='Turno de '+esc(nm(S,S.turn))}
 else h+='Estás mirando la partida.';
-h+='</div><div class="msg">'+esc(S.msg||'')+'</div>';A.innerHTML=h}
+h+='</div><div class="msg">'+esc(S.msg||'')+'</div><div class="mrow">'+hand.map(({c,i})=>{const ok=myTurn&&legal(S,my,c);return '<div data-a="play" data-i="'+i+'" class="'+(ok?'ok':(myTurn?'no':''))+'">'+face(c,'my')+'</div>'}).join('')+'</div><div class="nm">'+esc(nm(S,my))+(S.turn==my&&S.phase=='play'?' · te toca':'')+'</div>';
+A.innerHTML=h}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
 if(a=='sit'){const el=document.getElementById('nm'),n=(el&&el.value.trim())||'Jugador';NAME=n;try{localStorage.rnm=n}catch(x){}tx({t:'sit',i,n})}
 else tx({t:a,i})});
