@@ -16,7 +16,7 @@ function deal(s) {
   for (let a = 0; a < 4; a++) for (const n of [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]) d.push({ s: a, n });
   for (let i = 39; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
   s.hands = [0, 1, 2, 3].map(i => d.slice(i * 3, i * 3 + 3));
-  s.m = d[12]; s.tn = 0; s.trick = []; s.stake = 0; s.pend = null; s.lr = null;
+  s.m = d[12]; s.w = [0, 0]; s.tn = 0; s.trick = []; s.stake = 0; s.pend = null; s.lr = null;
   s.turn = s.leader = s.mano; s.phase = 'play';
 }
 function legal(s, seat, c) {
@@ -26,20 +26,20 @@ function legal(s, seat, c) {
   return arr(s, c) || !s.hands[seat].some(x => arr(s, x));
 }
 function pts(s, t, p) { s.score[t] += p; if (s.score[t] >= 24) s.phase = 'over'; }
-function endTrick(s, w) {
-  s.trick = []; s.stake = 0; s.lr = null; s.pend = null; s.tn++;
-  if (s.phase == 'over') return;
-  if (s.tn >= 3) { s.mano = (s.mano + 1) % 4; deal(s); } else s.turn = s.leader = w;
-}
 function play(s, seat, i) {
   const c = s.hands[seat].splice(i, 1)[0];
   s.trick.push({ seat, c });
   if (s.trick.length < 4) { s.turn = (seat + 1) % 4; return; }
   let b = s.trick[0];
-  for (const t of s.trick) if (str(s, t.c) > str(s, b.c)) b = t;
-  const p = LV[s.stake];
-  s.msg = nm(s, b.seat) + ' gana la baza (+' + p + ')';
-  pts(s, b.seat % 2, p); endTrick(s, b.seat);
+  for (const x of s.trick) if (str(s, x.c) > str(s, b.c)) b = x;
+  const tm = b.seat % 2;
+  s.w[tm]++; s.trick = []; s.tn++;
+  if (s.w[tm] >= 2) {
+    const p = LV[s.stake];
+    s.msg = tname(s, tm) + ' ganan la mano (+' + p + ')';
+    pts(s, tm, p);
+    if (s.phase != 'over') { s.mano = (s.mano + 1) % 4; deal(s); }
+  } else { s.msg = nm(s, b.seat) + ' gana la baza'; s.turn = s.leader = b.seat; }
 }
 function refuse(s) {
   const p = s.pend, pt = LV[s.stake];
